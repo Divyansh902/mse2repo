@@ -1,0 +1,23 @@
+# ─────────────────────────────────────────────
+# render.yaml  –  Render Deployment Configuration
+# ─────────────────────────────────────────────
+# This file tells Render how to build and run the backend service.
+# Commit this file to your GitHub repo root.
+
+services:
+  - type: web
+    name: lost-found-backend
+    env: node
+    region: singapore       # Choose region closest to India
+    rootDir: backend        # Render will look inside /backend folder
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        sync: false          # You will enter this manually in Render dashboard
+      - key: JWT_SECRET
+        sync: false          # You will enter this manually in Render dashboard
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        sync: false          # Enter your Render frontend URL after deploying frontend
